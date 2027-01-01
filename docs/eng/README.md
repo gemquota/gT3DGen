@@ -14,6 +14,9 @@ Everything is UTF-8 text. The five KayKit character models are embedded in
 the JS bundle as base64 (pruned GLBs), so there are no binary files and no
 runtime model fetches.
 
+Updated 2027-01-02: joystick inversion fix, sword directional swipe
+combo (alternating L/R flows, same-side repeats pay a reset), tap lunge.
+
 ## Static shim: project persistence
 
 The live space saves projects through server actions backed by a database.
