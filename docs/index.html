@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gT3DGen — glTF Model Editor &amp; World Generation</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e14;color:#e6e9f0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  main{max-width:760px;width:100%}
+  h1{font-size:2.4rem;margin:0 0 8px;letter-spacing:.02em}
+  p.sub{color:#9aa4b5;margin:0 0 28px;line-height:1.5}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  a.card{display:block;background:#131824;border:1px solid #263048;border-radius:14px;padding:20px;color:inherit;text-decoration:none}
+  a.card:hover{border-color:#4c6fff;background:#16203a}
+  .path{font-family:ui-monospace,monospace;color:#7ea2ff;font-size:.85rem}
+  .name{font-size:1.15rem;font-weight:650;margin:6px 0}
+  .desc{color:#9aa4b5;font-size:.92rem;line-height:1.45}
+  footer{margin-top:28px;color:#6b7486;font-size:.85rem;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <h1>gT3DGen</h1>
+  <p class="sub">glTF Model Editor &amp; World Generation Webapp by Muse — three tools, one pipeline: model it, generate the world, play it.</p>
+  <div class="grid">
+    <a class="card" href="mod/">
+      <div class="path">/mod</div>
+      <div class="name">glTF Model Editor</div>
+      <div class="desc">View, edit, generate and export glTF models, with a free model library and procedural multi-biome world generation.</div>
+    </a>
+    <a class="card" href="eng/">
+      <div class="path">/eng</div>
+      <div class="name">glTF Game Engine</div>
+      <div class="desc">Generic game sandbox: import generated worlds, populate them with spawner rules, tweak entities, play, export to Godot / Three.js / GLB.</div>
+    </a>
+    <a class="card" href="map/">
+      <div class="path">/map</div>
+      <div class="name">glTF World Gen X</div>
+      <div class="desc">Surreal world generation: geometry warp, infinite tiling, perspective FX, photo portals and experimental modes.</div>
+    </a>
+  </div>
+  <footer>Static GitHub Pages builds. Saved data in these web builds is stored locally in your browser where the original app used a server library.</footer>
+</main>
+</body>
+</html>
