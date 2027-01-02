@@ -8,7 +8,7 @@ it also works from any subpath or a local static server.
 
 - `index.html` — entry point (inline loading shell, then the bundle)
 - `assets/index-*.js` — minified production bundle (React + Three.js + engine),
-  ~1.17MB raw / ~336KB gzip initial download
+  ~1.19MB raw / ~341KB gzip initial download
 - `assets/index-*.css` — Tailwind stylesheet
 - `assets/{knight,barbarian,mage,rogue,rogue_hooded}-*.glb.b64` — the five
   KayKit character models as **base64 text assets**
@@ -20,7 +20,7 @@ runtime the engine fetches `<name>.glb.b64` lazily, only when the KayKit
 theme is used and per character nearest-first under a governor budget,
 decodes it (`atob` → bytes, `glTF` magic checked) and parses it as the GLB.
 Procedural models stand in until a character arrives, beyond the attach
-cap/range, or if loading fails. The initial bundle therefore stays ~336KB
+cap/range, or if loading fails. The initial bundle therefore stays ~341KB
 gzip; each character adds ~0.75–0.84MB of base64 text (~0.56–0.63MB decoded)
 only when actually loaded.
 
@@ -33,6 +33,16 @@ direction, never turns you), one visible slicing motion per swipe matching
 the swipe angle, joystick inversion fix, combo timing (alternating L/R
 flows, same-side repeats pay a reset), coach marks, export capability
 matrix, mobile-safe initial profile, loading shell + bundle split.
+
+Updated 2027-01-02 (later same day): gesture start bands — where a gesture
+starts on the right side modifies the verb (top third Jump/aerial, middle
+Stab/thrust, bottom Squat/low-defence; band locked at touch-start, finger
+count still picks the family: 1F slash / 2F dodge / 3F defence / chords
+horizontal jumps), tap-to-track target lock (amber marker + HP chip,
+camera soft-bias, dodge relative to target, breaks on death/range), and
+natural soft auto-target on attack (nearest enemy in range even facing
+the wrong way, smooth capped turn + step-in, never a snap; mode
+soft/lock-only/off in the Play tab).
 
 ## Static shim: project persistence
 
