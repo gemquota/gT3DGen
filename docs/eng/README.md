@@ -8,7 +8,7 @@ it also works from any subpath or a local static server.
 
 - `index.html` — entry point (inline loading shell, then the bundle)
 - `assets/index-*.js` — minified production bundle (React + Three.js + engine),
-  ~1.19MB raw / ~341KB gzip initial download
+  ~1.20MB raw / ~342KB gzip initial download
 - `assets/index-*.css` — Tailwind stylesheet
 - `assets/{knight,barbarian,mage,rogue,rogue_hooded}-*.glb.b64` — the five
   KayKit character models as **base64 text assets**
@@ -20,7 +20,7 @@ runtime the engine fetches `<name>.glb.b64` lazily, only when the KayKit
 theme is used and per character nearest-first under a governor budget,
 decodes it (`atob` → bytes, `glTF` magic checked) and parses it as the GLB.
 Procedural models stand in until a character arrives, beyond the attach
-cap/range, or if loading fails. The initial bundle therefore stays ~341KB
+cap/range, or if loading fails. The initial bundle therefore stays ~342KB
 gzip; each character adds ~0.75–0.84MB of base64 text (~0.56–0.63MB decoded)
 only when actually loaded.
 
@@ -43,6 +43,14 @@ camera soft-bias, dodge relative to target, breaks on death/range), and
 natural soft auto-target on attack (nearest enemy in range even facing
 the wrong way, smooth capped turn + step-in, never a snap; mode
 soft/lock-only/off in the Play tab).
+
+Updated 2027-01-02 (band-guide visibility): the three gesture start bands
+are visible by default (Clear) — darkened, tinted, hatched at a different
+angle per band (45°/0°/−45°), 32px JUMP/STAB/SQUAT watermarks mid-band,
+solid white boundary lines, and persistent ⬆ TOP · JUMP / † MID · STAB /
+⬇ LOW · SQUAT right-edge labels; the band a gesture starts in lights up
+with a ring at the touch point. Band guides Off/Faint/Clear in the Play
+tab (an explicit Off from the earlier build carries over).
 
 ## Static shim: project persistence
 
