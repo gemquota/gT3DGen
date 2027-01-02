@@ -2,17 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="description" content="glTF Game Engine — generic engine sandbox: generate or import a world, populate it with spawner rules, play it, export to Godot / Three.js / GLB. Static build; projects save to this browser's local storage." />
+    <!-- Zoom stays available for accessibility; the play canvas itself
+         uses touch-action:none so gestures never fight page zoom. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
     <link rel="icon" href="data:," />
+    <meta name="description" content="glTF Game Engine — generic engine sandbox: generate or import a world, populate it with spawner rules, play it with gesture combat, export to Godot / Three.js / GLB. Static build; projects save to this browser's IndexedDB only — not synced. HQ characters: KayKit Adventurers by Kay Lousberg (CC0)." />
     <title>glTF Game Engine — gT3DGen /eng</title>
+    <style>
+      body { margin: 0; background: #0b0f14; }
+      .boot-shell {
+        min-height: 100dvh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        color: #e6edf3; font-family: ui-monospace, monospace; text-align: center;
+        padding: 24px; box-sizing: border-box;
+      }
+      .boot-shell h1 { font-size: 20px; margin: 0; letter-spacing: .04em; }
+      .boot-shell p { margin: 0; color: #8fa3b8; font-size: 13px; }
+      .boot-spinner {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 4px solid #24303d; border-top-color: #f59e0b;
+        animation: boot-spin .8s linear infinite;
+      }
+      .boot-bar { width: min(280px, 80vw); height: 6px; border-radius: 3px; background: #24303d; overflow: hidden; }
+      .boot-bar span { display: block; height: 100%; width: 40%; border-radius: 3px; background: #f59e0b; animation: boot-slide 1.1s ease-in-out infinite alternate; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-slide { from { transform: translateX(-60%); } to { transform: translateX(210%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spinner, .boot-bar span { animation: none; }
+      }
+    </style>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-wwznnhr3.css"><script type="module" crossorigin src="./assets/index-4vs4k3ps.js"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-1vjyfpe7.css"><script type="module" crossorigin src="./assets/index-8xzyvjdf.js"></script></head>
   <body>
-    <div
-      data-generated-space-root=""
-    ></div>
-      <noscript>glTF Game Engine needs JavaScript and WebGL.</noscript>
+    <div data-generated-space-root="">
+      <!-- Loading shell: visible before the bundle parses; React
+           replaces it on first render. -->
+      <div class="boot-shell" role="status" aria-label="Loading glTF Game Engine">
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <h1>glTF Game Engine</h1>
+        <div class="boot-bar" aria-hidden="true"><span></span></div>
+        <p>Loading engine… world, rules, gestures, exports.</p>
+      </div>
+    </div>
+    <noscript><p style="color:#e6edf3;font-family:monospace;padding:24px">glTF Game Engine needs JavaScript and WebGL.</p></noscript>
   </body>
 </html>
